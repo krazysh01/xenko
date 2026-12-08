@@ -85,6 +85,15 @@
     <Compile Include="..\..\shared\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Update="Shaders\AdditiveSpriteEffect.cs">
+      <DesignTime>True</DesignTime>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AdditiveSpriteEffect.xksl</DependentUpon>
+    </Compile>
+    <Compile Update="Shaders\ChromaKeyingEffect.xksl.cs">
+      <DependentUpon>ChromaKeyingEffect.xksl</DependentUpon>
+    </Compile>
     <Compile Update="Shaders\ColorUtility.cs">
       <DependentUpon>ColorUtility.xksl</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -103,12 +112,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>DefovationSharpLeft.xksl</DependentUpon>
     </Compile>
-    <Compile Update="Shaders\DefoveationSharpEffect.cs">
-      <DesignTime>True</DesignTime>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>DefoveationSharpEffect.xksl</DependentUpon>
-    </Compile>
     <Compile Update="Shaders\DefoveationSharpLeft.cs">
       <DesignTime>True</DesignTime>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
@@ -121,6 +124,12 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>SharpenEffect.xksl</DependentUpon>
     </Compile>
+	<Compile Update="Shaders\FoveaEffect.cs">
+	  <DesignTime>True</DesignTime>
+	  <DesignTimeSharedInput>True</DesignTimeSharedInput>
+	  <AutoGen>True</AutoGen>
+	  <DependentUpon>FoveaEffect.xksl</DependentUpon>
+	</Compile>
     <Compile Update="Shaders\SignedDistanceFieldFontShader.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -198,11 +207,11 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>SpriteEffectExtTextureOU.xksl</DependentUpon>
     </Compile>
-    <Compile Update="Shaders\DefoveationEffect.cs">
-      <AutoGen>True</AutoGen>
+    <Compile Update="Shaders\SpriteGammaEffect.cs">
       <DesignTime>True</DesignTime>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>DefoveationEffect.xksl</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SpriteGammaEffect.xksl</DependentUpon>
     </Compile>
     <Compile Update="Shaders\SpriteSignedDistanceFieldFontShader.cs">
       <AutoGen>True</AutoGen>
@@ -366,14 +375,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Update="Shaders\AdditiveSpriteEffect.xksl">
+      <LastGenOutput>AdditiveSpriteEffect.cs</LastGenOutput>
+    </None>
     <None Update="Shaders\DefovationSharpLeft.xksl">
       <LastGenOutput>DefovationSharpLeft.cs</LastGenOutput>
-    </None>
-    <None Update="Shaders\DefoveationEffect - Copy.xksl">
-      <LastGenOutput>DefoveationEffect - Copy.cs</LastGenOutput>
-    </None>
-    <None Update="Shaders\DefoveationSharpEffect.xksl">
-      <LastGenOutput>DefoveationSharpEffect.cs</LastGenOutput>
     </None>
     <None Update="Shaders\DefoveationSharpLeft.xksl">
       <LastGenOutput>DefoveationSharpLeft.cs</LastGenOutput>
@@ -398,6 +404,9 @@
       <Generator>XenkoShaderKeyGenerator</Generator>
       <LastGenOutput>LightSpriteEffect.cs</LastGenOutput>
     </None>
+    <None Update="Shaders\FoveaEffect.xksl">
+      <LastGenOutput>FoveaEffect.cs</LastGenOutput>
+    </None>
     <None Update="Shaders\SharpenEffect.xksl">
       <LastGenOutput>SharpenEffect.cs</LastGenOutput>
     </None>
@@ -419,15 +428,18 @@
     <None Update="Shaders\SpriteEffectExtTextureHQ.xksl">
       <LastGenOutput>SpriteEffectExtTextureHQ.cs</LastGenOutput>
     </None>
-    <None Update="Shaders\DefoveationEffect.xksl">
-      <LastGenOutput>DefoveationEffect.cs</LastGenOutput>
-    </None>
     <None Update="Shaders\SpriteEffectExtTextureOU.xksl">
       <LastGenOutput>SpriteEffectExtTextureOU.cs</LastGenOutput>
     </None>
     <None Update="Shaders\SpriteEffectExtTextureRegular.xksl">
       <LastGenOutput>SpriteEffectExtTextureRegular.cs</LastGenOutput>
     </None>
+	<None Update="Shaders\ChromaKeyingEffect.xksl">
+      <LastGenOutput>AlphaChromaKey.cs</LastGenOutput>
+    </None>
+	<None Update="Shaders\SpriteGammaEffect.xksl">
+	  <LastGenOutput>SpriteGammaEffect.cs</LastGenOutput>
+	</None>
   </ItemGroup>
   <ItemGroup>
     <Reference Update="SDL2-CS">

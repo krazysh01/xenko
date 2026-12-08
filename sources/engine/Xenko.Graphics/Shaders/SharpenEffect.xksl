@@ -1,34 +1,44 @@
 // Copyright (c) Xenko contributors (https://xenko.com) and Silicon Studio Corp. (https://www.siliconstudio.co.jp)
 // Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
-shader SharpenEffect : SpriteEffect
+shader SharpenEffect : SpriteEffectExtTexture
 {
 	stage float2 OneOverTexSize;
-    stage float Sharpening = -0.175f; // -0.1 to -0.2
+    stage float Sharpening = -0.13125f; // 0.0 to -0.175
+    stage float Radius = 0.75f;
+    stage bool GammaBoost = false;
 
-	stage float3 CAS(in float3 a, in float2 uv)
+    stage float3 CAS(in float3 a, in float2 uv, in float strength)
     {
-        float3 b = Texture0.Sample(Sampler, uv + float2(-OneOverTexSize.x, 0.0)).rgb;
-        float3 c = Texture0.Sample(Sampler, uv + float2( 0.0, -OneOverTexSize.y)).rgb;
-        float3 d = Texture0.Sample(Sampler, uv + float2( OneOverTexSize.x, 0.0)).rgb;
-        float3 e = Texture0.Sample(Sampler, uv + float2( 0.0,  OneOverTexSize.y)).rgb;
-        float2 minMaxG = float2(min(a.g, min(b.g, min(c.g, min(d.g, e.g)))), max(a.g, max(b.g, max(c.g, max(d.g, e.g)))));
-        minMaxG.y += 0.0005f;
-        float AA = sqrt(min(1.0 - minMaxG.y, minMaxG.x) / minMaxG.y);
-        float w = Sharpening * AA;
-        return (w * (b + c + d + e) + a) / (w * 4.0 + 1.0);
+        float b = Texture.Sample(Sampler, uv + float2(-OneOverTexSize.x, 0.0)).r;
+        float c = Texture.Sample(Sampler, uv + float2( 0.0, -OneOverTexSize.y)).r;
+        float d = Texture.Sample(Sampler, uv + float2( OneOverTexSize.x, 0.0)).r;
+        float e = Texture.Sample(Sampler, uv + float2( 0.0,  OneOverTexSize.y)).r;
+        float2 minMaxY = float2(min(a.r, min(b, min(c, min(d, e)))), max(a.r, max(b, max(c, max(d, e)))));
+        minMaxY.y += 0.0005f;
+        float AA = sqrt(min(1.0 - minMaxY.y, minMaxY.x) / minMaxY.y);
+        float w = Sharpening * AA * strength;
+        return float3((w * (b + c + d + e) + a.r) / (w * 4.0 + 1.0), a.g, a.b);
     }
 
     stage override float4 Shading()
     {
         float2 uv = streams.TexCoord;
-        float2 normUV = uv * 2.0 - 1.0;
+        float dist = length(uv * 2.0 - 1.0);
 
-        float4 a = Texture0.Sample(Sampler, uv).rgba;
-        
-        if (length(normUV) <= 0.75)
+        float3 a = Texture.Sample(Sampler, uv).rgb;
+
+        if (dist < Radius)
         {
-            return float4(CAS(a.rgb, uv), a.a);
+            float strength = saturate((Radius - dist) * 20.0);
+            a = CAS(a, uv, strength);
         }
-        return a;
+        
+        a = YUVToRGB(a);
+
+        if (GammaBoost)
+        {
+            a = saturate(pow(saturate(a), 1.5));
+        }
+        return float4(a, 1.0);
     }
 };

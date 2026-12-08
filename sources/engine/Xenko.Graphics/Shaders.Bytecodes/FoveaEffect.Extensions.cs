@@ -5,7 +5,7 @@ using Xenko.Shaders;
 
 namespace Xenko.Graphics
 {
-    public partial class DefoveationEffect
+    public partial class FoveaEffect
     {
         private static EffectBytecode bytecode = null;
 
