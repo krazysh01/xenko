@@ -7,10 +7,11 @@ shader SpriteEffectExtTexture : ShaderBase
     stage float4 Color = float4(1.0f,1.0f,1.0f,1.0f);
 
     stage bool IsChromaActive = false;
-    stage float Similarity = 0.2f;
-    stage float Smoothness = 0.1f;
-	[Color]
-	stage float3 ChromaKeyColor = float3(0.0f,0.0f,0.0f);
+    stage float3 ChromaKeyNorm = float3(0.0f, 0.0f, 0.0f);
+    stage float3 ChromaKeyProject = float3(0.0f, 0.0f, 0.0f);
+    stage float3 ChromaKeySpill = float3(0.0f, 0.0f, 0.0f);
+    stage float ChromaKeyAlphaScale = 2.0f;
+    stage float ChromaKeyAlphaBias = 0.6f;
 
     stage bool IsHDR = false;
     stage bool IsFullRange = false;
@@ -71,13 +72,19 @@ shader SpriteEffectExtTexture : ShaderBase
         }
         if (IsChromaActive)
         {
-            float chromaDist = distance(color.rgb, ChromaKeyColor) / 1.7320508f; 
+            float  luma   = dot(color.rgb, float3(0.2126f, 0.7152f, 0.0722f));
+            float3 chroma = color.rgb - luma;
 
-            float baseMask = chromaDist - Similarity;
-            float fullMask = pow(saturate(baseMask / Smoothness), 1.5f);
+            float dist = distance(chroma / max(luma, 0.08f), ChromaKeyNorm);
 
-            color.a = fullMask;
-            color.rgb *= step(0.0001, fullMask);
+            float alpha = saturate(dist * ChromaKeyAlphaScale - ChromaKeyAlphaBias);
+            alpha *= sqrt(alpha);
+
+            float toward = max(dot(chroma, ChromaKeyProject), 0.0f);
+            color.rgb = saturate(color.rgb - ChromaKeySpill * toward);
+
+            color.rgb *= alpha;
+            color.a = alpha;
         }
 
 		streams.ColorTarget = color * Color;

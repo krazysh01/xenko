@@ -20,9 +20,11 @@ namespace Xenko.Rendering
     {
         public static readonly ValueParameterKey<Color4> Color = ParameterKeys.NewValue<Color4>(new Color4(1.0f,1.0f,1.0f,1.0f));
         public static readonly ValueParameterKey<bool> IsChromaActive = ParameterKeys.NewValue<bool>(false);
-        public static readonly ValueParameterKey<float> Similarity = ParameterKeys.NewValue<float>(0.2f);
-        public static readonly ValueParameterKey<float> Smoothness = ParameterKeys.NewValue<float>(0.1f);
-        public static readonly ValueParameterKey<Color3> ChromaKeyColor = ParameterKeys.NewValue<Color3>(new Color3(0.0f,0.0f,0.0f));
+        public static readonly ValueParameterKey<Vector3> ChromaKeyNorm = ParameterKeys.NewValue<Vector3>(new Vector3(0.0f,0.0f,0.0f));
+        public static readonly ValueParameterKey<Vector3> ChromaKeyProject = ParameterKeys.NewValue<Vector3>(new Vector3(0.0f,0.0f,0.0f));
+        public static readonly ValueParameterKey<Vector3> ChromaKeySpill = ParameterKeys.NewValue<Vector3>(new Vector3(0.0f,0.0f,0.0f));
+        public static readonly ValueParameterKey<float> ChromaKeyAlphaScale = ParameterKeys.NewValue<float>(2.0f);
+        public static readonly ValueParameterKey<float> ChromaKeyAlphaBias = ParameterKeys.NewValue<float>(0.6f);
         public static readonly ValueParameterKey<bool> IsHDR = ParameterKeys.NewValue<bool>(false);
         public static readonly ValueParameterKey<bool> IsFullRange = ParameterKeys.NewValue<bool>(false);
         public static readonly ObjectParameterKey<Texture> Texture = ParameterKeys.NewObject<Texture>();
